@@ -1,71 +1,142 @@
 const express = require('express');
-const router = express.Router();
-const sqlite3 = require('sqlite3').verbose();
-const Booking = require('../models/Booking');
+const { dbAll, dbRun, dbGet } = require('../config/database');
 const { sendTelegramNotification } = require('../controllers/notificationController');
 
-const db = new sqlite3.Database(process.env.DB_PATH || './database.sqlite');
-const bookingModel = new Booking(db);
+const router = express.Router();
 
-// Get available time slots for a date
-router.get('/slots', (req, res) => {
-  const { date } = req.query;
-  
-  db.all(
-    `SELECT time, is_booked FROM time_slots WHERE date = ? ORDER BY time`,
-    [date],
-    (err, rows) => {
-      if (err) {
-        return res.status(500).json({ error: err.message });
-      }
-      
-      const slots = rows.map(row => ({
-        time: row.time,
-        booked: Boolean(row.is_booked)
-      }));
-      
-      res.json(slots);
+// Глобальная переменная для базы
+let db = null;
+
+// Функция для установки базы из server.js
+const setDB = (database) => {
+    db = database;
+};
+
+// Get available time slots
+router.get('/slots', async (req, res) => {
+    const { date } = req.query;
+    
+    if (!date) {
+        return res.status(400).json({ error: 'Date parameter is required' });
     }
-  );
+
+    if (!db) {
+        return res.status(500).json({ error: 'Database not available' });
+    }
+
+    try {
+        const rows = await dbAll(db,
+            `SELECT time, is_booked FROM time_slots WHERE date = ? ORDER BY time`,
+            [date]
+        );
+        
+        const slots = rows.map(row => ({
+            time: row.time,
+            booked: Boolean(row.is_booked)
+        }));
+        
+        res.json(slots);
+    } catch (error) {
+        console.error('Error fetching slots:', error);
+        res.status(500).json({ error: 'Database error' });
+    }
 });
 
-// Create new booking
+// Create booking
 router.post('/book', async (req, res) => {
-  try {
-    const { date, time, service, name, email } = req.body;
-    
-    bookingModel.create({
-      client_name: name,
-      client_email: email,
-      service_type: service,
-      booking_date: date,
-      booking_time: time
-    }, async (err, booking) => {
-      if (err) {
-        return res.status(500).json({ error: 'Ошибка при создании записи' });
-      }
-      
-      // Send immediate notification
-      await sendTelegramNotification(
-        `✅ Новая запись!\nИмя: ${name}\nEmail: ${email}\nУслуга: ${service}\nДата: ${date}\nВремя: ${time}\nID: ${booking.id}`
-      );
-      
-      res.json({ id: booking.id, message: 'Запись успешно создана' });
-    });
-    
-  } catch (error) {
-    res.status(500).json({ error: 'Внутренняя ошибка сервера' });
-  }
+    if (!db) {
+        return res.status(500).json({ error: 'Database not available' });
+    }
+
+    try {
+        const { date, time, service, name, email, user_chat_id } = req.body;
+        
+        if (!date || !time || !service || !name || !email) {
+            return res.status(400).json({ error: 'Missing required fields' });
+        }
+
+        // Начинаем транзакцию
+        await dbRun(db, 'BEGIN TRANSACTION');
+        
+        try {
+            // Проверяем слот
+            const slot = await dbAll(db,
+                `SELECT is_booked FROM time_slots WHERE date = ? AND time = ?`,
+                [date, time]
+            );
+            
+            if (slot.length === 0) {
+                await dbRun(db, 'ROLLBACK');
+                return res.status(400).json({ error: 'Time slot not found' });
+            }
+            
+            if (slot[0].is_booked) {
+                await dbRun(db, 'ROLLBACK');
+                return res.status(400).json({ error: 'Time slot already booked' });
+            }
+
+            // Создаем запись
+            const bookingResult = await dbRun(db,
+                `INSERT INTO bookings (client_name, client_email, service_type, booking_date, booking_time, user_chat_id) 
+                 VALUES (?, ?, ?, ?, ?, ?)`,
+                [name, email, service, date, time, user_chat_id]
+            );
+            
+            // Обновляем слот
+            await dbRun(db,
+                `UPDATE time_slots SET is_booked = 1 WHERE date = ? AND time = ?`,
+                [date, time]
+            );
+            
+            await dbRun(db, 'COMMIT');
+            
+            const bookingId = bookingResult.lastID;
+            
+            // Уведомление
+            sendTelegramNotification(
+                `✅ Новая запись!\nИмя: ${name}\nEmail: ${email}\nУслуга: ${service}\nДата: ${date}\nВремя: ${time}\nID: ${bookingId}`
+            ).catch(err => console.error('Telegram error:', err));
+            
+            res.json({ 
+                id: bookingId, 
+                message: 'Запись успешно создана'
+            });
+            
+        } catch (error) {
+            await dbRun(db, 'ROLLBACK');
+            throw error;
+        }
+        
+    } catch (error) {
+        console.error('Booking error:', error);
+        res.status(500).json({ error: 'Ошибка при создании записи' });
+    }
 });
 
-// Get all bookings (for admin)
-router.get('/bookings', (req, res) => {
-  bookingModel.findAll((err, rows) => {
-    if (err) {
-      return res.status(500).json({ error: err.message });
+// Health check
+router.get('/health', async (req, res) => {
+    if (!db) {
+        return res.status(500).json({ 
+            status: 'ERROR', 
+            error: 'Database not connected' 
+        });
     }
-    res.json(rows);
-  });
+
+    try {
+        await dbAll(db, 'SELECT 1');
+        res.json({ 
+            status: 'OK', 
+            database: 'SQLite3 connected',
+            storage: '/data/database.sqlite',
+            performance: 'optimized for concurrent users'
+        });
+    } catch (error) {
+        res.status(500).json({ 
+            status: 'ERROR', 
+            error: error.message 
+        });
+    }
 });
 
 module.exports = router;
+module.exports.setDB = setDB;

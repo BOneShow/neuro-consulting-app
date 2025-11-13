@@ -1,9 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const bodyParser = require('body-parser');
-const path = require('path');
-const sqlite3 = require('sqlite3').verbose();
-const cron = require('node-cron');
+const { initializeDatabase } = require('./config/database');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -13,42 +11,57 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static('public'));
 
-// Database initialization
-const db = new sqlite3.Database(process.env.DB_PATH || './database.sqlite');
+// Глобальная переменная для базы
+let db = null;
 
-db.serialize(() => {
-  db.run(`CREATE TABLE IF NOT EXISTS bookings (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    client_name TEXT NOT NULL,
-    client_email TEXT NOT NULL,
-    service_type TEXT NOT NULL,
-    booking_date TEXT NOT NULL,
-    booking_time TEXT NOT NULL,
-    status TEXT DEFAULT 'confirmed',
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    reminder_sent_24h BOOLEAN DEFAULT 0,
-    reminder_sent_1h BOOLEAN DEFAULT 0
-  )`);
-
-  db.run(`CREATE TABLE IF NOT EXISTS time_slots (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    date TEXT NOT NULL,
-    time TEXT NOT NULL,
-    is_booked BOOLEAN DEFAULT 0,
-    UNIQUE(date, time)
-  )`);
+// Инициализация базы
+initializeDatabase((err, database) => {
+    if (err) {
+        console.error('❌ Database initialization failed:', err);
+        process.exit(1);
+    } else {
+        db = database;
+        console.log('🚀 Database initialized successfully');
+        
+        // Устанавливаем db для API routes
+        require('./routes/api').setDB(db);
+    }
 });
 
 // Routes
 app.use('/api', require('./routes/api'));
 app.use('/', require('./routes/web'));
 
-// Initialize default time slots
-require('./config/database').initializeTimeSlots(db);
+// Health check
+app.get('/health', (req, res) => {
+    res.json({ 
+        status: 'OK', 
+        service: 'Neuro Consulting App',
+        database: db ? 'connected' : 'connecting',
+        storage: '/data/database.sqlite',
+        timestamp: new Date().toISOString()
+    });
+});
 
-// Start notification scheduler
-require('./controllers/notificationController').startScheduler(db);
+// Graceful shutdown
+process.on('SIGINT', () => {
+    console.log('🛑 Shutting down gracefully...');
+    if (db) {
+        db.close((err) => {
+            if (err) {
+                console.error('Database close error:', err);
+            } else {
+                console.log('✅ Database connection closed');
+            }
+            process.exit(0);
+        });
+    } else {
+        process.exit(0);
+    }
+});
 
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+    console.log(`🚀 Server running on port ${PORT}`);
+    console.log(`💾 Database storage: /data/database.sqlite`);
+    console.log(`👥 Ready for concurrent users`);
 });
