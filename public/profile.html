@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль | Инна Щербакова</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .profile-hero {
+            background: linear-gradient(135deg, var(--dark) 0%, #1a3a52 100%);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .profile-content {
+            padding: 20px;
+            max-width: 420px;
+            margin: 0 auto;
+            padding-bottom: 100px;
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .stat-item {
+            background: var(--white);
+            padding: 15px 10px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+        
+        .achievement-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .contact-info {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin: 12px 0;
+            padding: 8px 0;
+        }
+        
+        .contact-icon {
+            width: 24px;
+            margin-right: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <section id="main">
+        <div class="profile-hero">
+            <div style="width: 80px; height: 80px; background: var(--accent); border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--white);">ИЩ</div>
+            <h1>Инна Щербакова</h1>
+            <p>Эксперт по нейроинжинирингу, PhD-доктор кризисной психологии</p>
+        </div>
+        
+        <div class="profile-content">
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <div class="stat-number">8+</div>
+                    <div class="stat-label">лет опыта</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">400+</div>
+                    <div class="stat-label">клиентов</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">PhD</div>
+                    <div class="stat-label">доктор</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Обо мне</h3>
+                <p>Создаю и внедряю системные решения в области нейроинжиниринга мышления — научно-практического направления, где мышление рассматривается как инженерная структура.</p>
+            </div>
+            
+            <h3>Достижения и регалии</h3>
+            
+            <div class="achievement-card">
+                <strong>🧠 Консультант Управления ООН</strong>
+                <p>По обслуживанию проектов и вопросам WIPO</p>
+            </div>
+            
+            <div class="achievement-card">
+                <strong>🌍 Специалист ООН</strong>
+                <p>По вопросам устойчивого развития</p>
+            </div>
+            
+            <div class="achievement-card">
+                <strong>🇷🇺 Советник Председателя</strong>
+                <p>Комитета поддержки реформ Президента России</p>
+            </div>
+            
+            <div class="achievement-card">
+                <strong>📜 Автор методики</strong>
+                <p>"Рестарт Реальности" - перезагрузка мозга на разных частотах</p>
+            </div>
+            
+            <div class="achievement-card">
+                <strong>🏛️ Ректор Академии АНИНОТ</strong>
+                <p>Первой в России академии нейроинжиниринга</p>
+            </div>
+            
+            <div class="contact-info">
+                <h3>Контакты</h3>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div>
+                        <div style="font-weight: 500;">Email</div>
+                        <div style="opacity: 0.7; font-size: 14px;">info@neuroengineering.academy</div>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div>
+                        <div style="font-weight: 500;">Телефон</div>
+                        <div style="opacity: 0.7; font-size: 14px;">8 (800) 700-13-91</div>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">🌐</div>
+                    <div>
+                        <div style="font-weight: 500;">Академия</div>
+                        <div style="opacity: 0.7; font-size: 14px;">neuroengineering.academy</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Партнеры</h3>
+                <p>Промышленный кластер Республики Татарстан и другие государственные структуры</p>
+            </div>
+        </div>
+
+        <!-- Нижнее меню -->
+        <nav class="bottom-nav">
+            <!-- Консультации -->
+            <div class="nav-item active" onclick="navigateTo('/')">
+                <div class="nav-icon nav-icon-brain">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 4a8 8 0 0 0-8 8c0 1.8.7 3.5 1.8 4.7M12 4a8 8 0 0 1 8 8c0 1.8-.7 3.5-1.8 4.7M7 15c0 1.1.9 2 2 2s2-.9 2-2M15 15c0 1.1.9 2 2 2s2-.9 2-2"/>
+                    </svg>
+                </div>
+                <span>Консультации</span>
+            </div>
+            
+            <!-- Услуги -->
+            <div class="nav-item" onclick="navigateTo('/services')">
+                <div class="nav-icon nav-icon-target">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="9"/>
+                        <circle cx="12" cy="12" r="5"/>
+                        <circle cx="12" cy="12" r="1"/>
+                    </svg>
+                </div>
+                <span>Услуги</span>
+            </div>
+            
+            <!-- Академия -->
+            <div class="nav-item" onclick="navigateTo('/academy')">
+                <div class="nav-icon nav-icon-academy">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 3l11 6-11 6L1 9l11-6zM2 9l10 5.5M22 9l-10 5.5M12 21v-6.5"/>
+                    </svg>
+                </div>
+                <span>Академия</span>
+            </div>
+            
+            <!-- Профиль -->
+            <div class="nav-item" onclick="navigateTo('/profile')">
+                <div class="nav-icon nav-icon-profile">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/>
+                    </svg>
+                </div>
+                <span>Обо мне</span>
+            </div>
+        </nav>
+    </section>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

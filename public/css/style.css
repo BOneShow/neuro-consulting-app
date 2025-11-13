@@ -1,0 +1,1044 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background: #000000;
+    color: #FFFFFF;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-weight: 300;
+}
+
+/* Swipe контейнер */
+#swipes {
+    display: flex;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    width: 800vw;
+    height: 100vh;
+}
+
+.screen {
+    width: 100vw;
+    height: 100vh;
+    padding: 60px 24px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Прогресс бар */
+.progress-container {
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #FFFFFF;
+    transition: width 0.3s ease;
+}
+
+/* Контент слайдов */
+.content {
+    text-align: center;
+    max-width: 320px;
+    margin-top: 40px;
+}
+
+.premium-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%);
+    border-radius: 50%;
+    margin: 0 auto 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 16px;
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    font-size: 15px;
+    line-height: 1.5;
+    opacity: 0.7;
+    font-weight: 300;
+}
+
+.accent {
+    color: #A67C52;
+    font-weight: 400;
+}
+
+/* Навигация */
+.nav-buttons {
+    width: 100%;
+    max-width: 320px;
+}
+
+.btn-primary {
+    background: #A67C52;
+    color: #000000;
+    border: none;
+    padding: 18px 24px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    width: 100%;
+    margin-bottom: 12px;
+    transition: all 0.2s ease;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+    background: #8C6B47;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 18px 24px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 400;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:active {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Главный экран */
+#main {
+    min-height: 100vh;
+    padding: 50px 20px 120px;
+    background: #000000;
+}
+
+.main-header {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 32px;
+    letter-spacing: 0.5px;
+}
+
+.profile-section {
+    background: #0A0A0A;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.profile-info h2 {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 4px;
+}
+
+.profile-info .title {
+    font-size: 13px;
+    opacity: 0.7;
+    font-weight: 300;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 12px 8px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+}
+
+.stat-number {
+    font-size: 16px;
+    font-weight: 400;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 11px;
+    opacity: 0.7;
+    font-weight: 300;
+}
+
+.next-session {
+    background: #0A0A0A;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.next-session h3 {
+    font-size: 14px;
+    opacity: 0.7;
+    margin-bottom: 8px;
+    font-weight: 300;
+}
+
+.next-session .datetime {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 16px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 400;
+    margin: 24px 0 16px;
+    letter-spacing: 0.5px;
+}
+
+
+.section-title:last-of-type {
+    margin-bottom: 20px;
+}
+
+/* Календарь */
+.dates-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px 0;
+    margin-bottom: 20px;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.dates-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.date-item {
+    min-width: 65px;
+    padding: 14px 10px;
+    background: #0A0A0A;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.2s ease;
+}
+
+.date-item.active {
+    background: #A67C52;
+    color: #000000;
+    border-color: #A67C52;
+}
+
+.date-day {
+    font-size: 15px;
+    font-weight: 400;
+    margin-bottom: 4px;
+}
+
+.date-month {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+/* Время */
+.times-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 100px;
+}
+
+.time-slot {
+    padding: 14px 8px;
+    background: #0A0A0A;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.2s ease;
+    font-size: 14px;
+    font-weight: 300;
+}
+
+.time-slot.active {
+    background: #A67C52;
+    color: #000000;
+    border-color: #A67C52;
+}
+
+.time-slot.booked {
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* Нижнее меню */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #0A0A0A;
+    display: flex;
+    justify-content: space-around;
+    padding: 16px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 10px;
+    gap: 6px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    font-weight: 300;
+}
+
+.nav-item.active {
+    color: #A67C52;
+}
+
+.nav-icon {
+    font-size: 18px;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.book-button {
+    position: fixed;
+    bottom: 90px;
+    left: 20px;
+    right: 20px;
+}
+
+.credential {
+    font-size: 12px;
+    opacity: 0.6;
+    margin: 8px 0;
+    font-weight: 300;
+}
+
+
+/* Модальное окно записи - ИСПРАВЛЕННОЕ */
+.booking-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #000000;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+}
+
+.booking-header {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+    flex-shrink: 0;
+}
+
+.booking-header h3 {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 500;
+    margin: 10px 0;
+}
+
+.back-button {
+    background: none;
+    border: none;
+    color: #A67C52;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 8px 0;
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+}
+
+/* Прогресс шагов */
+.progress-steps {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.step {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+.step.active {
+    background: #A67C52;
+    color: #000000;
+}
+
+/* Контент шагов - ИСПРАВЛЕННЫЙ */
+.booking-content {
+    flex: 1;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.booking-step {
+    display: none;
+    text-align: center;
+    max-width: 320px;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+}
+
+.booking-step.active {
+    display: flex;
+    animation: slideIn 0.3s ease-out;
+}
+
+.step-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.booking-step h4 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.booking-step p {
+    opacity: 0.7;
+    margin-bottom: 30px;
+    font-size: 15px;
+    line-height: 1.4;
+    padding: 0 10px;
+}
+
+.booking-input {
+    width: 100%;
+    padding: 16px;
+    background: #0A0A0A;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    margin-bottom: 20px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.booking-input:focus {
+    outline: none;
+    border-color: #A67C52;
+}
+
+/* Кнопки шагов - ИСПРАВЛЕННЫЕ */
+.step-buttons {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    margin-top: auto;
+    flex-wrap: wrap;
+}
+
+.step-buttons .btn-primary,
+.step-buttons .btn-secondary {
+    flex: 1;
+    padding: 16px 12px;
+    min-width: 120px;
+    font-size: 15px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.step-buttons .btn-primary {
+    background: #A67C52;
+    color: #000000;
+}
+
+.step-buttons .btn-primary:active {
+    background: #8C6B47;
+    transform: scale(0.98);
+}
+
+.step-buttons .btn-secondary {
+    background: rgba(255,255,255,0.1);
+    color: #FFFFFF;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.step-buttons .btn-secondary:active {
+    background: rgba(255,255,255,0.2);
+    transform: scale(0.98);
+}
+
+/* Для шага с одной кнопкой */
+.booking-step[data-step="1"] .btn-primary {
+    width: 100%;
+    margin-top: 20px;
+    padding: 16px;
+    background: #A67C52;
+    color: #000000;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Для шага с телефоном - кнопка "Пропустить" внизу */
+.booking-step[data-step="3"] .step-buttons {
+    flex-direction: column;
+    gap: 8px;
+}
+
+.booking-step[data-step="3"] .skip-button {
+    order: 3;
+    margin-top: 10px;
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 12px;
+}
+
+/* Сводка записи */
+.booking-summary {
+    background: #0A0A0A;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255,255,255,0.1);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.summary-item:last-child {
+    border-bottom: none;
+}
+
+.summary-item span {
+    opacity: 0.7;
+}
+
+/* Анимации */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Фикс для кнопки записи в главном экране */
+.book-button {
+    position: fixed;
+    bottom: 90px;
+    left: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+.book-button .btn-primary {
+    width: 100%;
+    padding: 18px;
+    background: #A67C52;
+    color: #000000;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Фикс для свайпов */
+#swipes {
+    touch-action: pan-y;
+    overflow: hidden;
+}
+
+.screen {
+    touch-action: pan-y;
+    overflow: hidden;
+}
+
+
+/* Общие стили для навигации */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0;
+    border-top: 1px solid #eee;
+    z-index: 1000;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text);
+    font-size: 11px;
+    gap: 4px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: all 0.2s ease;
+}
+
+.nav-item.active {
+    opacity: 1;
+    color: var(--accent);
+}
+
+.nav-icon {
+    font-size: 20px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Общие стили для карточек */
+.card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* Фикс для отступов на страницах */
+#main {
+    padding-bottom: 80px;
+}
+
+
+/* === ОБЩИЕ СТИЛИ ДЛЯ ВСЕХ СТРАНИЦ === */
+.page-hero {
+    background: #000000;
+    color: #FFFFFF;
+    padding: 50px 24px 40px;
+    text-align: center;
+    position: relative;
+}
+
+.page-hero h1 {
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+}
+
+.page-hero p {
+    font-size: 15px;
+    line-height: 1.5;
+    opacity: 0.7;
+    font-weight: 300;
+}
+
+.page-content {
+    padding: 30px 20px;
+    max-width: 420px;
+    margin: 0 auto;
+    padding-bottom: 100px;
+    background: #000000;
+}
+
+/* Карточки в стиле главной */
+.page-card {
+    background: #0A0A0A;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.page-card h3 {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    color: #FFFFFF;
+}
+
+.page-card p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Кнопки в стиле главной */
+.page-btn {
+    width: 100%;
+    padding: 16px;
+    background: #A67C52;
+    color: #000000;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.2s ease;
+}
+
+.page-btn:active {
+    transform: scale(0.98);
+    background: #8C6B47;
+}
+
+.page-btn-secondary {
+    background: transparent;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.page-btn-secondary:active {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* === СТРАНИЦА АКАДЕМИИ === */
+.department-card {
+    background: #0A0A0A;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.department-card h4 {
+    font-size: 16px;
+    font-weight: 400;
+    margin: 0 0 12px 0;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.department-card p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+}
+
+.license-info {
+    background: #0A0A0A;
+    border-left: 4px solid #A67C52;
+    padding: 20px;
+    margin: 24px 0;
+    border-radius: 0 12px 12px 0;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.license-info strong {
+    color: #A67C52;
+    font-weight: 500;
+}
+
+/* === СТРАНИЦА УСЛУГ === */
+.service-card {
+    background: #0A0A0A;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.service-card h3 {
+    font-size: 18px;
+    font-weight: 400;
+    margin: 0 0 16px 0;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.service-card p {
+    margin: 0 0 20px 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px;
+}
+
+.service-price {
+    font-size: 20px;
+    font-weight: 500;
+    color: #A67C52;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.service-features {
+    margin: 20px 0;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 16px;
+    border-radius: 12px;
+}
+
+.service-feature {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    padding: 4px 0;
+}
+
+.service-feature:before {
+    content: "•";
+    color: #A67C52;
+    margin-right: 12px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* === СТРАНИЦА ПРОФИЛЯ === */
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    background: #A67C52;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #000000;
+    font-weight: 500;
+}
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.stat-item {
+    background: #0A0A0A;
+    padding: 16px 8px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat-number {
+    font-size: 16px;
+    font-weight: 500;
+    color: #A67C52;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.achievement-card {
+    background: #0A0A0A;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-left: 4px solid #A67C52;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.achievement-card strong {
+    font-size: 15px;
+    font-weight: 500;
+    color: #FFFFFF;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.achievement-card p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+}
+
+.contact-info {
+    background: #0A0A0A;
+    border-radius: 16px;
+    padding: 24px;
+    margin: 20px 0;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.contact-info h3 {
+    font-size: 18px;
+    font-weight: 400;
+    margin: 0 0 20px 0;
+    color: #FFFFFF;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    margin: 16px 0;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.contact-item:last-child {
+    border-bottom: none;
+}
+
+.contact-icon {
+    width: 24px;
+    margin-right: 12px;
+    text-align: center;
+    color: #A67C52;
+}
+
+.contact-item div :first-child {
+    font-weight: 500;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+}
+
+.contact-item div :last-child {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+}
+
+/* Фикс для body на страницах */
+body {
+    background: #000000;
+    color: #FFFFFF;
+    overflow-x: hidden;
+    height: auto;
+    min-height: 100vh;
+}
+
+#main {
+    background: #000000;
+    padding-bottom: 80px;
+}
+
+/* Заголовки секций */
+.section-title {
+    font-size: 18px;
+    font-weight: 400;
+    margin: 24px 0 16px;
+    letter-spacing: 0.5px;
+    color: #FFFFFF;
+}
+
+
+/* Минималистичные иконки */
+.nav-icon svg {
+    width: 20px;
+    height: 20px;
+    transition: all 0.3s ease;
+}
+
+.nav-item.active .nav-icon svg {
+    transform: scale(1.1);
+    stroke: #A67C52;
+}
+
+.nav-icon path,
+.nav-icon circle {
+    stroke: currentColor;
+    fill: none;
+    transition: all 0.3s ease;
+}
+
+.nav-item.active .nav-icon path,
+.nav-item.active .nav-icon circle {
+    stroke: #A67C52;
+}

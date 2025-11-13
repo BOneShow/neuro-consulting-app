@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инна Щербакова | Нейроинжиниринг</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Онбординг слайды -->
+    <div id="swipes">
+        <!-- Слайд 1 -->
+        <section class="screen">
+            <div class="progress-container">
+                <div class="progress-bar" style="width: 12.5%"></div>
+            </div>
+            <div class="content">
+                <div class="premium-icon">🧠</div>
+                <h1>Архитектура мышления<br>для лидеров</h1>
+                <p class="subtitle">Инна Щербакова — эксперт по нейроинжинирингу, PhD-доктор кризисной психологии. Создаю системные решения, где мышление — это управляемая, настраиваемая и стратегически развиваемая система.</p>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-primary" onclick="nextSlide()">Продолжить</button>
+            </div>
+        </section>
+
+        <!-- Слайд 2 -->
+        <section class="screen">
+            <div class="progress-container">
+                <div class="progress-bar" style="width: 25%"></div>
+            </div>
+            <div class="content">
+                <div class="premium-icon">⚡</div>
+                <h1>Методика <span class="accent">«Рестарт Реальности»</span></h1>
+                <p class="subtitle">Запатентованная технология перезагрузки мозга на альфа-, бета- и гамма-частотах. Работа с более чем 400 лидерами из бизнеса и государственного управления.</p>
+                <div class="credential">Патент №2024140050 Российской Федерации</div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-primary" onclick="nextSlide()">Продолжить</button>
+                <button class="btn-secondary" onclick="skipOnboarding()">Пропустить</button>
+            </div>
+        </section>
+
+        <!-- Слайд 3 -->
+        <section class="screen">
+            <div class="progress-container">
+                <div class="progress-bar" style="width: 37.5%"></div>
+            </div>
+            <div class="content">
+                <div class="premium-icon">👑</div>
+                <h1>Экспертиза<br>мирового уровня</h1>
+                <p class="subtitle">
+                    <span class="accent">•</span> Консультант Управления ООН по обслуживанию проектов<br>
+                    <span class="accent">•</span> Сертифицированный специалист ООН по устойчивому развитию<br>
+                    <span class="accent">•</span> Советник Председателя Комитета поддержки реформ
+                </p>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-primary" onclick="nextSlide()">Продолжить</button>
+                <button class="btn-secondary" onclick="skipOnboarding()">Пропустить</button>
+            </div>
+        </section>
+
+        <!-- Слайд 4 -->
+        <section class="screen">
+            <div class="progress-container">
+                <div class="progress-bar" style="width: 50%"></div>
+            </div>
+            <div class="content">
+                <div class="premium-icon">🏛️</div>
+                <h1>Академия <span class="accent">АНИНОТ</span></h1>
+                <p class="subtitle">Первая в России Академия научно-исследовательского нейроинжиниринга. Государственная лицензия №Л035-01298-77. Готовим лидеров для бизнеса, государства и международных отношений.</p>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-primary" onclick="nextSlide()">Продолжить</button>
+                <button class="btn-secondary" onclick="skipOnboarding()">Пропустить</button>
+            </div>
+        </section>
+
+        <!-- Слайд 5 -->
+        <section class="screen">
+            <div class="progress-container">
+                <div class="progress-bar" style="width: 62.5%"></div>
+            </div>
+            <div class="content">
+                <div class="premium-icon">💼</div>
+                <h1>Персональная<br>нейроконсультация</h1>
+                <p class="subtitle">Для тех, кто достиг максимума в своем деле и ищет ключ к новым решениям. Глубинная работа с нейросвязями и стратегическим мышлением.</p>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-primary" onclick="nextSlide()">Продолжить</button>
+                <button class="btn-secondary" onclick="skipOnboarding()">Пропустить</button>
+            </div>
+        </section>
+
+        <!-- Слайд 6 -->
+        <section class="screen">
+            <div class="progress-container">
+                <div class="progress-bar" style="width: 75%"></div>
+            </div>
+            <div class="content">
+                <div class="premium-icon">🏢</div>
+                <h1>Корпоративный<br>нейроинтенсив</h1>
+                <p class="subtitle">Сонастройка коллектива и проработка «барьеров» топ-менеджмента. Инструмент для HR-директоров по удержанию ключевых сотрудников.</p>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-primary" onclick="nextSlide()">Продолжить</button>
+                <button class="btn-secondary" onclick="skipOnboarding()">Пропустить</button>
+            </div>
+        </section>
+
+        <!-- Слайд 7 -->
+        <section class="screen">
+            <div class="progress-container">
+                <div class="progress-bar" style="width: 87.5%"></div>
+            </div>
+            <div class="content">
+                <div class="premium-icon">📚</div>
+                <h1>Книга<br>«Мозг: рабочие инструменты мировых лидеров»</h1>
+                <p class="subtitle">Практическая инструкция по работе мозга для амбициозных людей новой эпохи. Трансформация реальности через управление сознанием.</p>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-primary" onclick="nextSlide()">Продолжить</button>
+                <button class="btn-secondary" onclick="skipOnboarding()">Пропустить</button>
+            </div>
+        </section>
+
+        <!-- Слайд 8 -->
+        <section class="screen">
+            <div class="progress-container">
+                <div class="progress-bar" style="width: 100%"></div>
+            </div>
+            <div class="content">
+                <div class="premium-icon">🚀</div>
+                <h1>Начните работу<br>с экспертом</h1>
+                <p class="subtitle">Забронируйте консультацию и получите доступ к методикам, которые используют мировые лидеры для управления реальностью.</p>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-primary" onclick="completeOnboarding()">Записаться на консультацию</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Главный экран -->
+    <section id="main" class="hidden">
+        <div class="main-header">Кабинет</div>
+        
+        <!-- Профиль -->
+        <div class="profile-section">
+            <div class="profile-header">
+                <div class="avatar">ИЩ</div>
+                <div class="profile-info">
+                    <h2>Инна Щербакова</h2>
+                    <div class="title">Эксперт по нейроинжинирингу</div>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">400+</div>
+                    <div class="stat-label">лидеров</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">8+</div>
+                    <div class="stat-label">лет опыта</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">PhD</div>
+                    <div class="stat-label">доктор</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Следующая сессия -->
+        <div class="next-session">
+            <h3>Следующая консультация</h3>
+            <div class="datetime">15 июня, 11:00</div>
+            <button class="btn-primary">Присоединиться</button>
+        </div>
+
+        <!-- Запись на консультацию -->
+        <div class="section-title">Новая консультация</div>
+        
+        <div style="margin-bottom: 16px; opacity: 0.7; font-size: 14px;">Выберите дату</div>
+        <div id="datePicker" class="dates-scroll"></div>
+        
+        <div style="margin-bottom: 16px; opacity: 0.7; font-size: 14px;">Выберите время</div>
+        <div id="timeGrid" class="times-grid"></div>
+
+        <!-- Кнопка записи -->
+        <div class="book-button">
+            <button class="btn-primary" onclick="openBookingModal()">Забронировать консультацию</button>
+        </div>
+
+        <!-- Секция записи на консультацию -->
+        <div id="bookingModal" class="booking-modal hidden">
+            <div class="booking-header">
+                <button class="back-button" onclick="closeBookingModal()">← Назад</button>
+                <h3>Запись на консультацию</h3>
+                <div class="progress-steps">
+                    <div class="step active" data-step="1">1</div>
+                    <div class="step" data-step="2">2</div>
+                    <div class="step" data-step="3">3</div>
+                    <div class="step" data-step="4">4</div>
+                </div>
+            </div>
+            
+            <div class="booking-content">
+                <!-- Шаг 1: Имя -->
+                <div class="booking-step active" data-step="1">
+                    <div class="step-icon">👤</div>
+                    <h4>Как к вам обращаться?</h4>
+                    <p>Укажите ваше имя и фамилию</p>
+                    <input type="text" id="bookingName" placeholder="Иван Иванов" class="booking-input" />
+                    <button class="btn-primary" onclick="nextBookingStep(1)">Продолжить</button>
+                </div>
+                
+                <!-- Шаг 2: Email -->
+                <div class="booking-step" data-step="2">
+                    <div class="step-icon">📧</div>
+                    <h4>Ваш email</h4>
+                    <p>Для отправки деталей консультации</p>
+                    <input type="email" id="bookingEmail" placeholder="ivan@example.com" class="booking-input" />
+                    <div class="step-buttons">
+                        <button class="btn-secondary" onclick="prevBookingStep(2)">Назад</button>
+                        <button class="btn-primary" onclick="nextBookingStep(2)">Продолжить</button>
+                    </div>
+                </div>
+                
+                <!-- Шаг 3: Телефон -->
+                <div class="booking-step" data-step="3">
+                    <div class="step-icon">📱</div>
+                    <h4>Ваш телефон</h4>
+                    <p>Для экстренной связи (необязательно)</p>
+                    <input type="tel" id="bookingPhone" placeholder="+7 (999) 999-99-99" class="booking-input" />
+                    <div class="step-buttons">
+                        <button class="btn-secondary" onclick="prevBookingStep(3)">Назад</button>
+                        <button class="btn-primary" onclick="nextBookingStep(3)">Продолжить</button>
+                        <button class="btn-secondary skip-button" onclick="skipPhoneStep()">Пропустить телефон</button>
+                    </div>
+                </div>
+                
+                <!-- Шаг 4: Подтверждение -->
+                <div class="booking-step" data-step="4">
+                    <div class="step-icon">✅</div>
+                    <h4>Подтверждение записи</h4>
+                    <div class="booking-summary">
+                        <div class="summary-item">
+                            <span>Дата:</span>
+                            <strong id="summaryDate"></strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Время:</span>
+                            <strong id="summaryTime"></strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Имя:</span>
+                            <strong id="summaryName"></strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Email:</span>
+                            <strong id="summaryEmail"></strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Телефон:</span>
+                            <strong id="summaryPhone">не указан</strong>
+                        </div>
+                    </div>
+                    <div class="step-buttons">
+                        <button class="btn-secondary" onclick="prevBookingStep(4)">Назад</button>
+                        <button class="btn-primary" onclick="submitBooking()">Подтвердить запись</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Нижнее меню -->
+        <!-- В главном index.html и на всех страницах обнови навигацию -->
+        <!-- Минималистичные иконки -->
+        <nav class="bottom-nav">
+            <!-- Консультации -->
+            <div class="nav-item active" onclick="navigateTo('/')">
+                <div class="nav-icon nav-icon-brain">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 4a8 8 0 0 0-8 8c0 1.8.7 3.5 1.8 4.7M12 4a8 8 0 0 1 8 8c0 1.8-.7 3.5-1.8 4.7M7 15c0 1.1.9 2 2 2s2-.9 2-2M15 15c0 1.1.9 2 2 2s2-.9 2-2"/>
+                    </svg>
+                </div>
+                <span>Консультации</span>
+            </div>
+            
+            <!-- Услуги -->
+            <div class="nav-item" onclick="navigateTo('/services')">
+                <div class="nav-icon nav-icon-target">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="9"/>
+                        <circle cx="12" cy="12" r="5"/>
+                        <circle cx="12" cy="12" r="1"/>
+                    </svg>
+                </div>
+                <span>Услуги</span>
+            </div>
+            
+            <!-- Академия -->
+            <div class="nav-item" onclick="navigateTo('/academy')">
+                <div class="nav-icon nav-icon-academy">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 3l11 6-11 6L1 9l11-6zM2 9l10 5.5M22 9l-10 5.5M12 21v-6.5"/>
+                    </svg>
+                </div>
+                <span>Академия</span>
+            </div>
+            
+            <!-- Профиль -->
+            <div class="nav-item" onclick="navigateTo('/profile')">
+                <div class="nav-icon nav-icon-profile">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/>
+                    </svg>
+                </div>
+                <span>Обо мне</span>
+            </div>
+        </nav>
+    </section>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

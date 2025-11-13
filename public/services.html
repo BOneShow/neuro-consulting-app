@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги | Инна Щербакова</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .services-hero {
+            background: linear-gradient(135deg, var(--dark) 0%, #1a3a52 100%);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .services-content {
+            padding: 20px;
+            max-width: 420px;
+            margin: 0 auto;
+            padding-bottom: 100px;
+        }
+        
+        .service-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--accent);
+        }
+        
+        .service-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--accent);
+            margin: 10px 0;
+        }
+        
+        .service-features {
+            margin: 15px 0;
+        }
+        
+        .service-feature {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        
+        .service-feature:before {
+            content: "✓";
+            color: var(--accent);
+            margin-right: 8px;
+            font-weight: bold;
+        }
+        
+        .book-service-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <section id="main">
+        <div class="services-hero">
+            <h1>Путь развития</h1>
+            <p>Системные решения в области нейроинжиниринга</p>
+        </div>
+        
+        <div class="services-content">
+            <div class="service-card">
+                <h3>🧠 Персональная нейроконсультация</h3>
+                <p>Для тех, кто достиг максимума в своем деле и ищет ключ к новым решениям и свежим идеям.</p>
+                
+                <div class="service-features">
+                    <div class="service-feature">Глубинный анализ нейросвязей</div>
+                    <div class="service-feature">Стратегическое мышление</div>
+                    <div class="service-feature">Индивидуальный план развития</div>
+                    <div class="service-feature">60 минут интенсивной работы</div>
+                </div>
+                
+                <div class="service-price">15 000 ₽</div>
+                <button class="book-service-btn" onclick="navigateTo('/')">Записаться</button>
+            </div>
+            
+            <div class="service-card">
+                <h3>🏢 Корпоративный нейроинтенсив</h3>
+                <p>Сонастройка коллектива и проработка "барьеров" топ-менеджмента компании.</p>
+                
+                <div class="service-features">
+                    <div class="service-feature">Диагностика команды</div>
+                    <div class="service-feature">Практики управления стрессом</div>
+                    <div class="service-feature">Работа с нейронными связями</div>
+                    <div class="service-feature">Дорожные карты по сотрудникам</div>
+                </div>
+                
+                <div class="service-price">от 80 000 ₽</div>
+                <button class="book-service-btn" onclick="navigateTo('/')">Обсудить проект</button>
+            </div>
+            
+            <div class="service-card">
+                <h3>👑 Нейроменеджмент для лидеров</h3>
+                <p>Развитие лидерского потенциала и управленческой гибкости в условиях нестабильности.</p>
+                
+                <div class="service-features">
+                    <div class="service-feature">Executive Presence</div>
+                    <div class="service-feature">Принятие сложных решений</div>
+                    <div class="service-feature">Кризисное управление</div>
+                    <div class="service-feature">Международный опыт</div>
+                </div>
+                
+                <div class="service-price">25 000 ₽/сессия</div>
+                <button class="book-service-btn" onclick="navigateTo('/')">Начать работу</button>
+            </div>
+            
+            <div class="service-card">
+                <h3>⚡ Нейросистема</h3>
+                <p>Технология лидерства, которая работает, когда не работает ничего.</p>
+                
+                <div class="service-features">
+                    <div class="service-feature">Методика "Рестарт Реальности"</div>
+                    <div class="service-feature">Работа на альфа-, бета-, гамма-частотах</div>
+                    <div class="service-feature">Патентованные технологии</div>
+                    <div class="service-feature">Индивидуальная программа</div>
+                </div>
+                
+                <div class="service-price">Индивидуально</div>
+                <button class="book-service-btn" onclick="navigateTo('/')">Узнать подробности</button>
+            </div>
+            
+            <div class="card">
+                <h3>📚 Книга "Мозг: рабочие инструменты мировых лидеров"</h3>
+                <p>Практическая инструкция по работе мозга для амбициозных людей новой эпохи.</p>
+                <button class="book-service-btn" style="background: var(--dark);">Заказать книгу</button>
+            </div>
+        </div>
+
+        <!-- Нижнее меню -->
+        <nav class="bottom-nav">
+            <!-- Консультации -->
+            <div class="nav-item active" onclick="navigateTo('/')">
+                <div class="nav-icon nav-icon-brain">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 4a8 8 0 0 0-8 8c0 1.8.7 3.5 1.8 4.7M12 4a8 8 0 0 1 8 8c0 1.8-.7 3.5-1.8 4.7M7 15c0 1.1.9 2 2 2s2-.9 2-2M15 15c0 1.1.9 2 2 2s2-.9 2-2"/>
+                    </svg>
+                </div>
+                <span>Консультации</span>
+            </div>
+            
+            <!-- Услуги -->
+            <div class="nav-item" onclick="navigateTo('/services')">
+                <div class="nav-icon nav-icon-target">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="9"/>
+                        <circle cx="12" cy="12" r="5"/>
+                        <circle cx="12" cy="12" r="1"/>
+                    </svg>
+                </div>
+                <span>Услуги</span>
+            </div>
+            
+            <!-- Академия -->
+            <div class="nav-item" onclick="navigateTo('/academy')">
+                <div class="nav-icon nav-icon-academy">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 3l11 6-11 6L1 9l11-6zM2 9l10 5.5M22 9l-10 5.5M12 21v-6.5"/>
+                    </svg>
+                </div>
+                <span>Академия</span>
+            </div>
+            
+            <!-- Профиль -->
+            <div class="nav-item" onclick="navigateTo('/profile')">
+                <div class="nav-icon nav-icon-profile">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/>
+                    </svg>
+                </div>
+                <span>Обо мне</span>
+            </div>
+        </nav>
+    </section>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

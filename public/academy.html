@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Академия АНИНОТ | Инна Щербакова</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .academy-hero {
+            background: linear-gradient(135deg, var(--dark) 0%, #1a3a52 100%);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .academy-content {
+            padding: 20px;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+        
+        .department-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .license-info {
+            background: var(--white);
+            border-left: 4px solid var(--accent);
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <section id="main">
+        <div class="academy-hero">
+            <h1>Академия АНИНОТ</h1>
+            <p>Научно-Исследовательский Нейроинжиниринг и Образовательные Технологии</p>
+        </div>
+        
+        <div class="academy-content">
+            <div class="card">
+                <h3>О академии</h3>
+                <p>Первая в России Академия, которая системно развивает нейроинжиниринг как научное направление мирового уровня.</p>
+            </div>
+            
+            <div class="license-info">
+                <strong>Лицензия:</strong> № Л035-01298-77/01031805<br>
+                <strong>Приказ от:</strong> 23.01.2024 № 103Л
+            </div>
+            
+            <h3>Кафедры академии</h3>
+            
+            <div class="department-card">
+                <h4>🎓 Образовательных программ</h4>
+                <p>Базовый, продвинутый и VIP уровни. От управления стрессом до закрытых лекций по мировой политике.</p>
+            </div>
+            
+            <div class="department-card">
+                <h4>👶 Детского образования</h4>
+                <p>Развитие мышления, логики и эмоционального интеллекта с раннего возраста.</p>
+            </div>
+            
+            <div class="department-card">
+                <h4>👨‍👩‍👧‍👦 Семейных состояний</h4>
+                <p>Гармонизация отношений между родителями и детьми, супругами и поколениями.</p>
+            </div>
+            
+            <div class="department-card">
+                <h4>🔬 Профессионального образования</h4>
+                <p>Подготовка нейроинженеров, нейропсихологов с дипломами государственного образца.</p>
+            </div>
+            
+            <div class="department-card">
+                <h4>📊 Исследований</h4>
+                <p>Научные разработки в области нейроинжиниринга и когнитивной регуляции.</p>
+            </div>
+            
+            <div class="card">
+                <h3>Миссия</h3>
+                <p>Создавать устойчивое, сильное и зрелое поколение лидеров через развитие мышления и управление состояниями.</p>
+            </div>
+        </div>
+
+        <!-- Нижнее меню -->
+        <nav class="bottom-nav">
+            <!-- Консультации -->
+            <div class="nav-item active" onclick="navigateTo('/')">
+                <div class="nav-icon nav-icon-brain">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 4a8 8 0 0 0-8 8c0 1.8.7 3.5 1.8 4.7M12 4a8 8 0 0 1 8 8c0 1.8-.7 3.5-1.8 4.7M7 15c0 1.1.9 2 2 2s2-.9 2-2M15 15c0 1.1.9 2 2 2s2-.9 2-2"/>
+                    </svg>
+                </div>
+                <span>Консультации</span>
+            </div>
+            
+            <!-- Услуги -->
+            <div class="nav-item" onclick="navigateTo('/services')">
+                <div class="nav-icon nav-icon-target">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="9"/>
+                        <circle cx="12" cy="12" r="5"/>
+                        <circle cx="12" cy="12" r="1"/>
+                    </svg>
+                </div>
+                <span>Услуги</span>
+            </div>
+            
+            <!-- Академия -->
+            <div class="nav-item" onclick="navigateTo('/academy')">
+                <div class="nav-icon nav-icon-academy">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 3l11 6-11 6L1 9l11-6zM2 9l10 5.5M22 9l-10 5.5M12 21v-6.5"/>
+                    </svg>
+                </div>
+                <span>Академия</span>
+            </div>
+            
+            <!-- Профиль -->
+            <div class="nav-item" onclick="navigateTo('/profile')">
+                <div class="nav-icon nav-icon-profile">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/>
+                    </svg>
+                </div>
+                <span>Обо мне</span>
+            </div>
+        </nav>
+    </section>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
